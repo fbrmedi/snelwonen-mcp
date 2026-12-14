@@ -1,0 +1,22 @@
+{
+  "name": "snelwonen",
+  "version": "1.0.0",
+  "description": "Search rental listings in the Netherlands by place, monthly rent, property type and floor area.",
+  "author": {
+    "name": "FBR MEDIA",
+    "url": "https://snelwonen.nl"
+  },
+  "homepage": "https://snelwonen.nl",
+  "repository": "https://github.com/fbrmedi/snelwonen-mcp",
+  "keywords": [
+    "housing",
+    "rentals",
+    "Netherlands",
+    "search"
+  ],
+  "privacyPolicyUrl": "https://www.snelwonen.nl/privacy",
+  "termsOfServiceUrl": "https://www.snelwonen.nl/algemene-voorwaarden",
+  "supportUrl": "https://github.com/fbrmedi/snelwonen-mcp/issues",
+  "documentationUrl": "https://github.com/fbrmedi/snelwonen-mcp",
+  "icon": "./assets/icon.png"
+}

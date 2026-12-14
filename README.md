@@ -2,6 +2,37 @@
 
 Connect your AI assistant to rental housing search in the Netherlands.
 
+## Install the plugin
+
+### Claude Code
+
+Paste this into your terminal.
+
+```sh
+claude plugin marketplace add fbrmedi/snelwonen-mcp && claude plugin install snelwonen@snelwonen
+```
+
+Start a new conversation and ask for rental listings in your preferred place.
+
+### Codex
+
+Paste this into your terminal. The feature flag enables plugins for each command.
+
+```sh
+codex plugin marketplace add fbrmedi/snelwonen-mcp --enable plugins && codex plugin add snelwonen@snelwonen --enable plugins
+```
+
+Start Codex with `codex --enable plugins` if plugins are disabled in your client.
+
+### ChatGPT
+
+The packaged integration is available as
+[snelwonen-openai-1.0.0.zip](https://github.com/fbrmedi/snelwonen-mcp/releases/download/v1.0.0/snelwonen-openai-1.0.0.zip).
+FBR MEDIA must upload it to OpenAI's Plugins dashboard and complete review before
+it appears in ChatGPT's public plugin search. Submission materials and the
+remaining dashboard steps are in [submission/README.md](submission/README.md).
+Custom MCP connections remain available where your ChatGPT account supports them.
+
 ## Paste this into your assistant
 
 ```text
@@ -117,3 +148,19 @@ and OpenAI's hosted Responses API MCP connector. Direct ChatGPT, Claude.ai and
 Cursor application setup remains to be verified in those applications.
 
 Maintained by FBR MEDIA for [snelwonen.nl](https://snelwonen.nl).
+
+## Build and validate the packages
+
+```sh
+python3 -B scripts/check.py --live
+python3 -B scripts/review_checks.py
+claude plugin validate --strict plugins/claude/snelwonen
+python3 -B scripts/build_plugins.py
+```
+
+The ZIP build reads committed Git source. Commit package changes before building.
+Output is placed in `dist/` with fixed ZIP metadata for reproducibility.
+
+The OpenAI package reuses the existing website favicon from
+`https://www.snelwonen.nl/favicon.svg`. The Claude package reuses the existing
+snelwonen.nl native app icon. FBR MEDIA owns and maintains these brand assets.

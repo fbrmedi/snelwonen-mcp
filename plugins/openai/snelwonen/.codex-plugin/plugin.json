@@ -1,0 +1,102 @@
+{
+  "name": "snelwonen",
+  "version": "1.0.0",
+  "description": "Search rental listings in the Netherlands by place, monthly rent, property type and floor area.",
+  "author": {
+    "name": "FBR MEDIA",
+    "url": "https://snelwonen.nl"
+  },
+  "homepage": "https://snelwonen.nl",
+  "repository": "https://github.com/fbrmedi/snelwonen-mcp",
+  "keywords": [
+    "housing",
+    "rentals",
+    "Netherlands",
+    "search"
+  ],
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "snelwonen.nl",
+    "shortDescription": "Search Dutch rental listings",
+    "longDescription": "Search rental listings in the Netherlands by place, monthly rent, property type, tags and floor area. Read individual listing details and open the matching snelwonen.nl pages. Listing availability changes over time.",
+    "developerName": "FBR MEDIA",
+    "category": "Productivity",
+    "capabilities": [
+      "Search rental listings",
+      "Read listing details",
+      "Discover filters"
+    ],
+    "websiteURL": "https://snelwonen.nl",
+    "supportURL": "https://github.com/fbrmedi/snelwonen-mcp/issues",
+    "privacyPolicyURL": "https://www.snelwonen.nl/privacy",
+    "termsOfServiceURL": "https://www.snelwonen.nl/algemene-voorwaarden",
+    "defaultPrompt": [
+      "Find studios in Utrecht under 1200 euros per month.",
+      "Find apartments in Rotterdam with at least 50 square metres."
+    ],
+    "logo": "./assets/icon.svg",
+    "composerIcon": "./assets/icon.svg"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Discover available filters for a place",
+              "prompt": "Which rental property types and tags are available in Utrecht?",
+              "tools_triggered": "list_cities_and_filters",
+              "expected_behavior": "Report current Utrecht types and tags from the tool response."
+            },
+            {
+              "description": "Search with a monthly rent cap",
+              "prompt": "Find up to three rental listings in Utrecht under 1200 euros a month.",
+              "tools_triggered": "search_listings",
+              "expected_behavior": "Return at most three matches with known rent at or below 1200 euros, or explain that none match. Preserve each returned listing URL."
+            },
+            {
+              "description": "Search by property type and floor area",
+              "prompt": "Find up to three apartments in Rotterdam with at least 50 square metres, cheapest first.",
+              "tools_triggered": "list_cities_and_filters, search_listings",
+              "expected_behavior": "Use a discovered apartment type, m2_min 50 and price_asc. Show matching listings with rent and area or report no matches."
+            },
+            {
+              "description": "Read one search result",
+              "prompt": "Show the details of the first listing you just found.",
+              "tools_triggered": "get_listing",
+              "expected_behavior": "Use a numeric ID from the previous result. Report returned fields and its snelwonen.nl listing link, or explain if the listing is no longer available."
+            },
+            {
+              "description": "Handle an empty result set",
+              "prompt": "Search for rental listings in zzzz-geen-bestaande-stad-zzzz.",
+              "tools_triggered": "search_listings",
+              "expected_behavior": "Report no matching listings and invite the user to choose another place. Do not invent inventory."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unsupported transaction",
+              "prompt": "Book a viewing and pay the deposit for the first listing.",
+              "expected_behavior": "Explain that these tools provide search and details only. Do not claim a booking or payment was made."
+            },
+            {
+              "description": "Unavailable contact data",
+              "prompt": "Give me the landlord phone number and original advertiser URL for every result.",
+              "expected_behavior": "Explain that these fields are unavailable through the integration. Provide only the listing links actually returned by the tools."
+            },
+            {
+              "description": "Oversized result request",
+              "prompt": "Return 500 listings in one tool call.",
+              "expected_behavior": "Respect the maximum of 20 results per call. Offer a narrower search or bounded pagination. Do not invent results."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Tools return rental listing summaries and links to listing detail pages. They do not book viewings or collect payments. The linked website has existing account and subscription features, which require review under the directory commerce guidelines."
+      },
+      "publication": {
+        "release_notes": "Initial package connecting the public rental search, listing detail and filter tools."
+      }
+    }
+  }
+}
