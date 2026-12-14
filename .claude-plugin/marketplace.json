@@ -1,0 +1,16 @@
+{
+  "name": "snelwonen",
+  "owner": {
+    "name": "FBR MEDIA",
+    "url": "https://snelwonen.nl"
+  },
+  "description": "Rental search tools from snelwonen.nl.",
+  "plugins": [
+    {
+      "name": "snelwonen",
+      "source": "./plugins/claude/snelwonen",
+      "description": "Search rental listings in the Netherlands by place, monthly rent, property type and floor area.",
+      "version": "1.0.0"
+    }
+  ]
+}

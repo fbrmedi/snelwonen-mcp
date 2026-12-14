@@ -7,7 +7,15 @@ Connect this assistant to the public snelwonen.nl rental-search MCP server.
 - Transport Streamable HTTP
 - Authentication none
 
-Use the assistant's supported MCP configuration to add the server. If this
+For Claude Code, the installable plugin is in the Git marketplace
+`fbrmedi/snelwonen-mcp`. Run `claude plugin marketplace add
+fbrmedi/snelwonen-mcp` and `claude plugin install snelwonen@snelwonen` when
+terminal access is available. For Codex, run `codex plugin marketplace add
+fbrmedi/snelwonen-mcp --enable plugins` and `codex plugin add
+snelwonen@snelwonen --enable plugins`.
+
+Use the assistant's supported MCP configuration to add the server if a plugin
+installation is unavailable. If this
 interface requires the user to add a connector manually, explain that step and
 provide the URL. Confirm connection by listing the server's tools. Report a
 successful connection only after tool discovery succeeds.

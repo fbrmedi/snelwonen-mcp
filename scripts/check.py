@@ -40,6 +40,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--live", action="store_true")
     args = parser.parse_args()
+    from check_plugins import main as check_plugins
+    check_plugins()
     config = json.loads((ROOT / "examples/cursor.json").read_text())
     require(config["mcpServers"]["snelwonen"]["url"] == ENDPOINT, "Configuration URL differs")
     require(ENDPOINT in (ROOT / "CONNECT.md").read_text(), "Connection guide URL missing")

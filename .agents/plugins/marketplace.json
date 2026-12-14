@@ -1,0 +1,20 @@
+{
+  "name": "snelwonen",
+  "interface": {
+    "displayName": "snelwonen.nl"
+  },
+  "plugins": [
+    {
+      "name": "snelwonen",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai/snelwonen"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
