@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "snelwonen": {
+      "url": "https://app.snelwonen.nl/wp-json/snelwonen/v1/mcp"
+    }
+  }
+}
