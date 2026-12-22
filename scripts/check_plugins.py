@@ -22,7 +22,7 @@ def main():
     for platform, manifest_dir in [('openai', '.codex-plugin'), ('claude', '.claude-plugin')]:
         plugin = ROOT / 'plugins' / platform / 'snelwonen'
         manifest = json.loads((plugin / manifest_dir / 'plugin.json').read_text())
-        require(manifest['name'] == 'snelwonen' and manifest['version'] == '1.0.0', 'Wrong identity')
+        require(manifest['name'] == 'snelwonen' and manifest['version'] == '1.0.1', 'Wrong identity')
         servers = json.loads((plugin / '.mcp.json').read_text())['mcpServers']
         require(list(servers) == ['snelwonen'] and servers['snelwonen']['url'] == URL, 'Wrong server')
         require(not servers['snelwonen'].get('headers'), 'Unexpected fixed credentials')

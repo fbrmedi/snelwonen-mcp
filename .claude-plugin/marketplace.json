@@ -10,7 +10,7 @@
       "name": "snelwonen",
       "source": "./plugins/claude/snelwonen",
       "description": "Search rental listings in the Netherlands by place, monthly rent, property type and floor area.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     }
   ]
 }

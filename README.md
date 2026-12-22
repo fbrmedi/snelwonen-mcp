@@ -27,7 +27,7 @@ Start Codex with `codex --enable plugins` if plugins are disabled in your client
 ### ChatGPT
 
 The packaged integration is available as
-[snelwonen-openai-1.0.0.zip](https://github.com/fbrmedi/snelwonen-mcp/releases/download/v1.0.0/snelwonen-openai-1.0.0.zip).
+[snelwonen-openai-1.0.1.zip](https://github.com/fbrmedi/snelwonen-mcp/releases/download/v1.0.1/snelwonen-openai-1.0.1.zip).
 FBR MEDIA must upload it to OpenAI's Plugins dashboard and complete review before
 it appears in ChatGPT's public plugin search. Submission materials and the
 remaining dashboard steps are in [submission/README.md](submission/README.md).

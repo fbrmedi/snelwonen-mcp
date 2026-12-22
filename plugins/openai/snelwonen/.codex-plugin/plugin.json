@@ -1,6 +1,6 @@
 {
   "name": "snelwonen",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Search rental listings in the Netherlands by place, monthly rent, property type and floor area.",
   "author": {
     "name": "FBR MEDIA",
@@ -20,7 +20,7 @@
     "shortDescription": "Search Dutch rental listings",
     "longDescription": "Search rental listings in the Netherlands by place, monthly rent, property type, tags and floor area. Read individual listing details and open the matching snelwonen.nl pages. Listing availability changes over time.",
     "developerName": "FBR MEDIA",
-    "category": "Productivity",
+    "category": "Other",
     "capabilities": [
       "Search rental listings",
       "Read listing details",
