@@ -2,7 +2,7 @@
 
 ## OpenAI upload
 
-Download `snelwonen-openai-1.0.0.zip` from this repository's GitHub release and
+Download `snelwonen-openai-1.0.1.zip` from this repository's GitHub release and
 upload it in the Plugins dashboard. The ZIP uses OpenAI's supported Codex
 compatibility format, with `.codex-plugin/plugin.json`, `.mcp.json`, an existing
 snelwonen.nl icon and review cases. The remote connection explicitly declares
