@@ -164,3 +164,9 @@ Output is placed in `dist/` with fixed ZIP metadata for reproducibility.
 The OpenAI package reuses the existing website favicon from
 `https://www.snelwonen.nl/favicon.svg`. The Claude package reuses the existing
 snelwonen.nl native app icon. FBR MEDIA owns and maintains these brand assets.
+
+## License
+
+The code and documentation use the [MIT License](LICENSE), copyright FBR MEDIA BV.
+The license does not cover the snelwonen.nl name, logo and icons, or the listing
+data from the MCP server.

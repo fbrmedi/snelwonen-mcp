@@ -24,3 +24,8 @@ Checked on 14 December 2026.
 Validation commands are in the repository README. Tool schemas are discovered
 from the live endpoint. Availability changes, so numeric IDs and listing details
 are deliberately excluded from this record.
+
+## License check, 23 December 2026
+
+- The manifests declare MIT and each plugin directory carries the same `LICENSE`.
+- Claude Code 2.1.311 strict validation and the Python package checks passed.

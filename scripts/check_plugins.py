@@ -23,6 +23,8 @@ def main():
         plugin = ROOT / 'plugins' / platform / 'snelwonen'
         manifest = json.loads((plugin / manifest_dir / 'plugin.json').read_text())
         require(manifest['name'] == 'snelwonen' and manifest['version'] == '1.0.1', 'Wrong identity')
+        require(manifest.get('license') == 'MIT', 'License missing')
+        require((plugin / 'LICENSE').read_text() == (ROOT / 'LICENSE').read_text(), 'Packaged license differs')
         servers = json.loads((plugin / '.mcp.json').read_text())['mcpServers']
         require(list(servers) == ['snelwonen'] and servers['snelwonen']['url'] == URL, 'Wrong server')
         require(not servers['snelwonen'].get('headers'), 'Unexpected fixed credentials')
