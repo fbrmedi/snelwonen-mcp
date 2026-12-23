@@ -8,6 +8,7 @@
   },
   "homepage": "https://snelwonen.nl",
   "repository": "https://github.com/fbrmedi/snelwonen-mcp",
+  "license": "MIT",
   "keywords": [
     "housing",
     "rentals",

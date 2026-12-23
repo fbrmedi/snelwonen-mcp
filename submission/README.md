@@ -38,10 +38,13 @@ the owner's confirmation. These checks are recorded as pending.
 ## Claude
 
 The Git marketplace distributes `plugins/claude/snelwonen` for Claude Code.
-Anthropic's directory is a separate submission. Its validator currently requires
-a license declaration for directory submission. This repository's publisher has
-yet to choose a distribution license. The plugin also reuses the existing
-snelwonen.nl native-app icon, copied unchanged from the owned SW APP source.
+Anthropic's directory is a separate submission. Its validator requires a license
+declaration. The plugin manifest declares MIT, and [LICENSE](../LICENSE) holds the
+terms. The license excludes the snelwonen.nl name, logo and icons, and the listing
+data from the MCP server. The plugin reuses the existing snelwonen.nl native-app
+icon, copied unchanged from the owned SW APP source.
+
+The 1.0.1 release files were built before the license was added.
 
 ## References
 
