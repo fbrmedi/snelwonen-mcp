@@ -1,5 +1,6 @@
 {
   "name": "snelwonen",
+  "displayName": "snelwonen.nl",
   "version": "1.0.1",
   "description": "Search rental listings in the Netherlands by place, monthly rent, property type and floor area.",
   "author": {
